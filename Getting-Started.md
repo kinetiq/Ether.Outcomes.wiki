@@ -15,7 +15,7 @@ Here's the classic scenario: you're calling a resource that works 99% of the tim
 
 - Did the request succeed?
 - If it failed, why? 
-- The actual result, if we have one.
+- The actual result needs to be in there too, if we actually have one.
 
 So lets say, specifically, that we want to call a web service and then, if we get a valid response, do some important things with it. If it's a bad response, we probably want to log it and handle that gracefully. In this example we will just write failures to the console and return. 
 
