@@ -100,7 +100,7 @@ There's also a .FromOutcome() option that comes in handy in more complex scenari
 Handling Successes
 ===
 
-The success API very similar, but a bit simpler. 
+The success API is very similar, but a bit simpler. 
 
 Here's our success outcome from the example above:
 
