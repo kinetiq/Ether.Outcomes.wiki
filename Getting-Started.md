@@ -65,3 +65,61 @@ public IOutcome<ResultExample> ExecuteCallToWebService()
                                             .WithMessage("It worked!");
 }
 ```
+
+Handling Failures
+===
+
+So let's break down our two calls into Outcome.NET:
+
+```
+return Outcomes.Failure<ResultExample>().FromException(Ex);
+```
+
+Our call has failed and we need to return a failure state and a message. FromException() is a shortcut that grabs Exception.Message and puts it into IOutcome.Messages[] with a prefix of 'Exception: '. There are a lot of other ways we could have done this:
+
+```
+return Outcomes.Failure<ResultExample>().WithMessage("The stupid web service is down again!")
+                                        .FromException(Ex)
+                                        .WithMessage("Call IT!");
+```
+
+The API is very flexible, there's also a shortcut for just adding an exception with a prefix message:
+
+'''
+return Outcomes.Failure<ResultExample>(Ex, "The stupid web service is down again!");
+'''
+
+This works as well, although it doesn't give you any messaging:
+
+```
+return Outcomes.Failure<ResultExample>();
+```
+
+There's also a .FromOutcome() option that comes in handy in more complex scenarios, where you have a deep chain of method calls and they each add some detail.
+
+Handling Successes
+===
+
+The success API very similar, but a bit simpler. 
+
+Here's our success outcome from the example above:
+
+```
+    return Outcomes.Success<ResultExample>().WithValue(Result)
+                                            .WithMessage("It worked!");
+```
+
+- **.WithValue():** Sets the value that we're wrapping. 
+- **.WithMessage():** Adds a string to IOutcome.Messages[]. Usually this is empty for successes, but it's useful sometimes.
+
+There is also shorthand for just creating a success outcome with a value:
+
+```
+    return Outcomes.Success<ResultExample>(Result);
+```
+
+And quite a few others, which you will find if you explore the API. They are functionally identical, it's just a matter of style.
+
+
+
+
