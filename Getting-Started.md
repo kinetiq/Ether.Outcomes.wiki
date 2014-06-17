@@ -17,7 +17,7 @@ Here's the classic scenario: you're calling a resource that works 99% of the tim
 - If it failed, why? 
 - The actual result needs to be in there too, if we actually have one.
 
-So lets say, specifically, that we want to call a web service and then, if we get a valid response, do some important things with it. If it's a bad response, we probably want to log it and handle that gracefully. In this example we will just write failures to the console and return. 
+So lets say, specifically, that we want to call a web service and then, if we get a valid response, do some important things with it. If it's a bad response, we need to handle that. In this example, we will just write the errors to the console and return, but in the real world you might do some logging and show a message to the user, set up a retry, etc. That part is beyond our scope.
 
 **Our code might look like this:**
 
