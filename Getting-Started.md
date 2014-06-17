@@ -85,9 +85,9 @@ return Outcomes.Failure<ResultExample>().WithMessage("The stupid web service is 
 
 The API is very flexible, there's also a shortcut for just adding an exception with a prefix message:
 
-'''
+```
 return Outcomes.Failure<ResultExample>(Ex, "The stupid web service is down again!");
-'''
+```
 
 This works as well, although it doesn't give you any messaging:
 
@@ -119,7 +119,6 @@ There is also shorthand for just creating a success outcome with a value:
 ```
 
 And quite a few others, which you will find if you explore the API. They are functionally identical, it's just a matter of style.
-
 
 
 
