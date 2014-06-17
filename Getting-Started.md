@@ -110,7 +110,7 @@ Here's our success outcome from the example above:
 ```
 
 - **.WithValue():** Sets the value that we're wrapping. 
-- **.WithMessage():** Adds a string to IOutcome.Messages[]. Usually this is empty for successes, but it's useful sometimes.
+- **.WithMessage():** Adds a string to IOutcome.Messages[]. Usually you leave this empty for successes, but it can be useful in complicated scenarios.
 
 There is also shorthand for just creating a success outcome with a value:
 
