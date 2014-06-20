@@ -41,7 +41,7 @@ As you can see, **IOutcome<ResultExample>** is a generic wrapper that contains t
 - **.Messages[]:** a List<string> that usually contains failure messages.  
 - **.Value:** Not metadata strictly speaking, this is the data itself. It's of T, in this case ResultExample. 
 
-That's it. The API is extremely simple. 
+That's it. Nice and simple.
 
 So how do we go about building these outcomes up inside the request? 
 
@@ -120,5 +120,8 @@ There is also shorthand for just creating a success outcome with a value:
 
 And quite a few others, which you will find if you explore the API. They are functionally identical, it's just a matter of style.
 
+Why Use Outcome.NET?
+==============
+I've written this code probably a hundred times over my career, and I'm sure across the world that number is more like hundreds of thousands. After working on a project that did a lot of integration, I decided to perfect my version of this wrapper and never write it again.
 
-
+I'm sure you could slam together something that solves the same problem. You probably have in fact. It is  fairly simple. But it might not be quite as expressive, it might not provide an easily recognizable pattern, and it definitely won't come with a dozen free unit tests. 
