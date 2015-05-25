@@ -1,13 +1,24 @@
 What is Outcome.NET?
 ==============
 
-Outcome.NET is a fluent wrapper for .NET that eliminates plumbing code around failure-prone functions.
+Outcome is the ultimate result wrapper! It's great for those awkward moments when you need to return a value, but you might also need to return a list of validation messages, warnings, or a success bit.
 
-Ever write a method that could fail intermittently, like a call to a particularly flaky web service?
+Here's a simple example:
 
-Typically, you handle this one of three ways: by throwing/catching exceptions, by tacking boilerplate code onto your result with metadata to indicate success or failure, or by wrapping the result in another object. 
+```
+  private IOutcome ValidateNumber(string number)
+  {
+      if (!number.IsNumeric())
+      {
+          return Outcomes.Failure()
+                         .WithMessage("Invalid number (not numeric): " + number);
+      }
 
-All of these work, but they're plumbing, and that's wasteful. Outcome.NET takes the third approach and extends it, providing an expressive, fluent wrapper that just works. 
+      return Outcomes.Success();
+  }
+```
+ 
+Outcome really shines when you're orchestrating complex logic, because the fluent interface makes it easy to roll up messages from multiple methods, and even from unusual sources like exceptions.
 
 How do I use Outcome.NET?
 ==============
