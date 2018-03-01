@@ -39,7 +39,7 @@ public void ProcessRequest()
 
     if (!ResultOutcome.Success)
     {
-        Console.Write(ResultOutcome.Messages[0]);  //Calling .ToString() is better, it concats all messages. 
+        Console.Write(ResultOutcome.Messages[0]);  //Calling .ToMultiline() is better, it concats all messages and lets you specify a line break character.
         return;
     }
 
