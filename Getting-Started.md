@@ -5,7 +5,7 @@ Outcome is the ultimate result wrapper! It's great for those awkward moments whe
 
 Here's a simple example:
 
-```
+```csharp
   private IOutcome ValidateNumber(string number)
   {
       if (!number.IsNumeric())
