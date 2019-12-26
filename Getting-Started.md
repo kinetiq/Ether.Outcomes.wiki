@@ -125,7 +125,7 @@ Here's our success outcome from the example above:
 
 There is also shorthand for just creating a success outcome with a value:
 
-```
+```csharp
     return Outcomes.Success<ResultExample>(Result);
 ```
 
