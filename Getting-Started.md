@@ -32,7 +32,7 @@ So lets say, specifically, that we want to call a web service and then, if we ge
 
 **Our code might look like this:**
 
-```
+```csharp
 public void ProcessRequest()
 {
     IOutcome<ResultExample> ResultOutcome = ExecuteCallToWebService();
@@ -58,7 +58,7 @@ So how do we go about building these outcomes up inside the request?
 
 **Here's the code for ExecuteCallToWebService(), where the IOutcome<ResultExample> is generated:**
 
-```
+```csharp
 public IOutcome<ResultExample> ExecuteCallToWebService()
 {
     ResultExample Result;
@@ -82,13 +82,13 @@ Handling Failures
 
 So let's break down our two calls into Outcome.NET:
 
-```
+```csharp
 return Outcomes.Failure<ResultExample>().FromException(Ex);
 ```
 
 Our call has failed and we need to return a failure state and a message. FromException() is a shortcut that grabs Exception.Message and puts it into IOutcome.Messages[] with a prefix of 'Exception: '. There are a lot of other ways we could have done this:
 
-```
+```csharp
 return Outcomes.Failure<ResultExample>().WithMessage("The stupid web service is down again!")
                                         .FromException(Ex)
                                         .WithMessage("Call IT!");
@@ -96,13 +96,13 @@ return Outcomes.Failure<ResultExample>().WithMessage("The stupid web service is 
 
 The API is very flexible, there's also a shortcut for just adding an exception with a prefix message:
 
-```
+```csharp
 return Outcomes.Failure<ResultExample>(Ex, "The stupid web service is down again!");
 ```
 
 This works as well, although it doesn't give you any messaging:
 
-```
+```csharp
 return Outcomes.Failure<ResultExample>();
 ```
 
@@ -115,7 +115,7 @@ The success API is very similar, but a bit simpler.
 
 Here's our success outcome from the example above:
 
-```
+```csharp
     return Outcomes.Success<ResultExample>().WithValue(Result)
                                             .WithMessage("It worked!");
 ```
